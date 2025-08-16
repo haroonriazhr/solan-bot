@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: hsl(210, 20%, 98%);
+  --foreground: hsl(210, 25%, 7.8431%);
+  --card: hsl(180, 6.6667%, 97.0588%);
+  --card-foreground: hsl(210, 25%, 7.8431%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 25%, 7.8431%);
+  --primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 25%, 7.8431%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 1.9608%, 90%);
+  --muted-foreground: hsl(210, 25%, 7.8431%);
+  --accent: hsl(211.5789, 51.3514%, 92.7451%);
+  --accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(201.4286, 30.4348%, 90.9804%);
+  --input: hsl(200, 23.0769%, 97.4510%);
+  --ring: hsl(202.8169, 89.1213%, 53.1373%);
+  --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+  --chart-2: hsl(159.7826, 100%, 36.0784%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(180, 6.6667%, 97.0588%);
+  --sidebar-foreground: hsl(210, 25%, 7.8431%);
+  --sidebar-primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(211.5789, 51.3514%, 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar-border: hsl(205.0000, 25.0000%, 90.5882%);
+  --sidebar-ring: hsl(202.8169, 89.1213%, 53.1373%);
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+
+  /* Custom SniperSol colors */
+  --dark-start: hsl(200, 20%, 5.5%);
+  --dark-end: hsl(200, 25%, 15%);
+  --cyan-primary: hsl(160, 100%, 50%);
+  --cyan-secondary: hsl(180, 60%, 55%);
+  --purple-start: hsl(250, 84%, 60%);
+  --purple-end: hsl(260, 70%, 60%);
+  --card-bg: hsl(200, 28%, 20%);
+  --card-border: hsl(180, 60%, 55%);
+}
+
+.dark {
+  --background: hsl(200, 20%, 5.5%);
+  --foreground: hsl(200, 6.6667%, 91.1765%);
+  --card: hsl(200, 28%, 12%);
+  --card-foreground: hsl(0, 0%, 85.0980%);
+  --popover: hsl(200, 20%, 5.5%);
+  --popover-foreground: hsl(200, 6.6667%, 91.1765%);
+  --primary: hsl(160, 100%, 50%);
+  --primary-foreground: hsl(200, 20%, 5.5%);
+  --secondary: hsl(195.0000, 15.3846%, 94.9020%);
+  --secondary-foreground: hsl(210, 25%, 7.8431%);
+  --muted: hsl(200, 20%, 8%);
+  --muted-foreground: hsl(210, 3.3898%, 46.2745%);
+  --accent: hsl(205.7143, 70%, 7.8431%);
+  --accent-foreground: hsl(160, 100%, 50%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(200, 15%, 25%);
+  --input: hsl(200, 20%, 15%);
+  --ring: hsl(160, 100%, 50%);
+  --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+  --chart-2: hsl(159.7826, 100%, 36.0784%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(200, 28%, 12%);
+  --sidebar-foreground: hsl(0, 0%, 85.0980%);
+  --sidebar-primary: hsl(160, 100%, 50%);
+  --sidebar-primary-foreground: hsl(200, 20%, 5.5%);
+  --sidebar-accent: hsl(205.7143, 70%, 7.8431%);
+  --sidebar-accent-foreground: hsl(160, 100%, 50%);
+  --sidebar-border: hsl(200, 15%, 25%);
+  --sidebar-ring: hsl(160, 100%, 50%);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, var(--dark-start) 0%, var(--dark-end) 100%);
+    color: white;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .crypto-card {
+    background: rgba(30, 42, 53, 0.8);
+    border: 1px solid var(--cyan-secondary);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+  
+  .crypto-card:hover {
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.3);
+  }
+  
+  .nav-link {
+    transition: all 0.2s ease;
+  }
+  
+  .nav-link.active {
+    color: var(--cyan-primary);
+    background: rgba(0, 255, 195, 0.1);
+  }
+  
+  .nav-link:hover {
+    color: var(--cyan-primary);
+    background: rgba(0, 255, 195, 0.05);
+  }
+  
+  .gradient-button {
+    background: linear-gradient(135deg, var(--purple-start) 0%, var(--purple-end) 100%);
+    transition: all 0.3s ease;
+  }
+  
+  .gradient-button:hover {
+    background: linear-gradient(135deg, hsl(250, 84%, 55%) 0%, hsl(260, 70%, 55%) 100%);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  }
+  
+  .buy-button {
+    background: var(--cyan-primary);
+    color: var(--dark-start);
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+  
+  .buy-button:hover {
+    background: var(--cyan-secondary);
+    box-shadow: 0 0 15px rgba(0, 255, 195, 0.4);
+  }
+  
+  .code-block {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+  
+  .faq-item {
+    border-bottom: 1px solid rgba(78, 205, 196, 0.2);
+  }
+
+  /* Responsive utilities */
+  @media (max-width: 640px) {
+    .crypto-card {
+      border-radius: 8px;
+      margin: 0.5rem;
+      padding: 1rem !important;
+    }
+  }
+
+  /* Mobile sidebar styles */
+  @media (max-width: 1024px) {
+    .mobile-sidebar-overlay {
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  /* Mobile navigation styles */
+  .mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 40;
+    backdrop-filter: blur(4px);
+  }
+
+  .mobile-nav-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 320px;
+    background: var(--dark-primary);
+    z-index: 50;
+    border-left: 1px solid var(--gray-border);
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Text scaling for mobile */
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.2;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+      line-height: 1.3;
+    }
+    
+    h3 {
+      font-size: 1.25rem;
+    }
+    
+    .nav-link {
+      white-space: nowrap;
+      font-size: 0.75rem;
+      padding: 0.375rem 0.5rem;
+    }
+    
+    .crypto-card {
+      margin: 0.25rem;
+      padding: 0.75rem !important;
+    }
+  }
+
+  /* Extra small screens */
+  @media (max-width: 320px) {
+    .mobile-nav-panel {
+      width: 100vw;
+      max-width: none;
+    }
+    
+    .crypto-card {
+      margin: 0.125rem;
+      padding: 0.5rem !important;
+    }
+    
+    h1 {
+      font-size: 1.5rem;
+    }
+    
+    h2 {
+      font-size: 1.25rem;
+    }
+    
+    .nav-link {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.375rem;
+    }
+  }
+
+  /* Tablet and medium screens */
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .crypto-card {
+      margin: 0.75rem;
+      padding: 1.25rem !important;
+    }
+    
+    h1 {
+      font-size: 2rem;
+    }
+    
+    h2 {
+      font-size: 1.75rem;
+    }
+  }
+
+  /* Hide scrollbar but keep scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Safari and Chrome */
+  }
+}
