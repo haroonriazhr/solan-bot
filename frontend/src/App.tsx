@@ -11,7 +11,7 @@ import SourceCode from "@/pages/SourceCode";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
 import BotPage from "./pages/BotPage";
-
+import WalletProviders from "./wallet/WalletProviders";
 function Router() {
   return (
     <>
@@ -36,7 +36,8 @@ function App() {
       <TooltipProvider>
         <div className="dark">
           <Toaster />
-          <Router />
+<WalletProviders> <Router /></WalletProviders>
+         
         </div>
       </TooltipProvider>
     </QueryClientProvider>
