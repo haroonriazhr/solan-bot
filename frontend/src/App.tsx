@@ -10,6 +10,7 @@ import FAQ from "@/pages/FAQ";
 import SourceCode from "@/pages/SourceCode";
 import Contact from "@/pages/Contact";
 import NotFound from "@/pages/not-found";
+import BotPage from "./pages/BotPage";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
         <Route path="/faq" component={FAQ} />
         <Route path="/source-code" component={SourceCode} />
         <Route path="/contact" component={Contact} />
+        <Route path="/bot" component={BotPage} />
         <Route component={NotFound} />
       </Switch>
     </Layout>
